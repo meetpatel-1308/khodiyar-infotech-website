@@ -1,0 +1,284 @@
+/* =========================================================
+   Khodiyar Infotech — Homepage
+   Design tokens & global styles
+   ========================================================= */
+
+:root {
+  --ink: #131B23;
+  --ink-2: #1a2330;
+  --navy: #244A72;
+  --navy-2: #2d5a8a;
+  --accent: #E41C0A;
+  --accent-2: #ff3b29;
+  --lavender: #848AA0;
+  --lavender-soft: #c8ccd9;
+  --paper: #ffffff;
+  --paper-2: #f6f7f9;
+  --paper-3: #eef0f4;
+  --line: #e3e6ec;
+  --line-dark: rgba(255,255,255,0.08);
+  --black: #000000;
+
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 14px;
+
+  --container: 1280px;
+  --gutter: 32px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ---------- Typography utilities ---------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+.eyebrow.muted { color: var(--lavender); }
+.eyebrow.muted-dark { color: rgba(255,255,255,0.55); }
+
+/* Bracket marks — used decoratively around section headings */
+.bracket-title {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.bracket-title::before,
+.bracket-title::after {
+  content: '';
+  width: 18px;
+  height: 32px;
+  border: 2px solid var(--accent);
+  flex: none;
+  margin-top: 8px;
+}
+.bracket-title::before { border-right: none; }
+.bracket-title::after  { border-left: none; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  border-radius: var(--radius-sm);
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--accent-2); }
+.btn-ghost-light {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255,255,255,0.25);
+}
+.btn-ghost-light:hover { border-color: #fff; background: rgba(255,255,255,0.04); }
+.btn-ghost-dark {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.btn-ghost-dark:hover { background: var(--ink); color: #fff; }
+.btn-navy {
+  background: var(--navy);
+  color: #fff;
+}
+.btn-navy:hover { background: var(--navy-2); }
+
+.btn-sm { padding: 9px 16px; font-size: 13px; }
+
+/* Arrow-link style used in cards */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+}
+.arrow-link svg { transition: transform 0.2s ease; }
+.arrow-link:hover svg { transform: translateX(4px); }
+.arrow-link.on-dark { color: #fff; }
+.arrow-link.on-dark .arrow-tip { background: var(--accent); }
+
+/* ---------- Sections ---------- */
+section { position: relative; }
+.section-pad { padding: 110px 0; }
+.section-pad-sm { padding: 72px 0; }
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+.section-head .lead {
+  max-width: 560px;
+  color: var(--lavender);
+  font-size: 16px;
+  margin: 0;
+}
+.section-head h2 {
+  font-size: clamp(34px, 4vw, 50px);
+  max-width: 720px;
+}
+
+/* ---------- CAD blueprint grid background ---------- */
+.cad-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%);
+}
+.cad-grid.fine { background-size: 32px 32px; }
+.cad-grid.light {
+  background-image:
+    linear-gradient(rgba(36,74,114,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36,74,114,0.07) 1px, transparent 1px);
+}
+
+/* Crosshair marker */
+.crosshair {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+.crosshair::before,
+.crosshair::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+.crosshair::before { left: 50%; top: 0; width: 1px; height: 100%; transform: translateX(-50%); }
+.crosshair::after  { top: 50%; left: 0; height: 1px; width: 100%; transform: translateY(-50%); }
+
+/* Image placeholder — striped CAD viewport */
+.placeholder {
+  position: relative;
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(36,74,114,0.05) 0,
+      rgba(36,74,114,0.05) 8px,
+      rgba(36,74,114,0.02) 8px,
+      rgba(36,74,114,0.02) 16px),
+    var(--paper-2);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--lavender);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+.placeholder.dark {
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(255,255,255,0.04) 0,
+      rgba(255,255,255,0.04) 8px,
+      rgba(255,255,255,0.015) 8px,
+      rgba(255,255,255,0.015) 16px),
+    var(--ink-2);
+  border-color: var(--line-dark);
+  color: rgba(255,255,255,0.4);
+}
+.placeholder .ph-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--accent);
+}
+.placeholder .ph-corner.tl { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+.placeholder .ph-corner.tr { top: 8px; right: 8px; border-left: none; border-bottom: none; }
+.placeholder .ph-corner.bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
+.placeholder .ph-corner.br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+.placeholder .ph-coord {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--lavender);
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Card primitive ---------- */
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px -20px rgba(19,27,35,0.18);
+}

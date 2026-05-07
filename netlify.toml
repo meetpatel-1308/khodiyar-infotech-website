@@ -1,0 +1,12 @@
+[[redirects]]
+  from = "/products"
+  to = "/products.html"
+  status = 200
+
+[[redirects]]
+  from = "/solidworks-design"
+  to = "/solidworks-design.html"
+  status = 200
+
+[build]
+  publish = "."
